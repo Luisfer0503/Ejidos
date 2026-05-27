@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Turismo Forestal Comunitario | Sierra Norte de Puebla</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: 'Inter', sans-serif;
+      background: #F5F0E6;
+      color: #1F2F1C;
+      --green-dark: #1F2F1C;
+      --green: #4A7A3B;
+      --gold: #F5A65B;
+      --ivory: #FDF9F2;
+      --shadow: 0 24px 60px rgba(15, 20, 8, 0.08);
+    }
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at top left, rgba(245,166,91,0.12), transparent 25%), linear-gradient(180deg, #F8F4EC 0%, #EFE7D8 100%);
+      color: var(--green-dark);
+    }
+    img {
+      max-width: 100%;
+      display: block;
+    }
+    button,
+    a {
+      font-family: inherit;
+    }
+    .container {
+      width: min(1180px, calc(100% - 2rem));
+      margin: 0 auto;
+    }
+    .section {
+      padding: 5rem 0;
+      position: relative;
+    }
+    .section-alt {
+      background: rgba(255,255,255,0.7);
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.2rem, 2.5vw, 3.25rem);
+      line-height: 1.05;
+      margin-bottom: 1rem;
+      color: var(--green-dark);
+    }
+    .section-subtitle {
+      max-width: 76ch;
+      margin: 0.75rem auto 0;
+      color: #4F5A48;
+      font-size: 1rem;
+      line-height: 1.8;
+    }
+    .text-center {
+      text-align: center;
+    }
+    .small-caption {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.65rem 1rem;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.18);
+      color: #F7E6C7;
+      font-size: 0.92rem;
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255,255,255,0.26);
+    }
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 4rem 0;
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(160deg, rgba(27,45,17,0.95) 0%, rgba(46,95,40,0.95) 55%), url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1400&q=80') center/cover no-repeat;
+      color: #F7F1E7;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 20% 20%, rgba(255,255,255,0.14), transparent 22%), radial-gradient(circle at 80% 15%, rgba(245,166,91,0.22), transparent 18%);
+      pointer-events: none;
+    }
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 2rem 1rem;
+      backdrop-filter: blur(10px);
+      border-radius: 2rem;
+      border: 1px solid rgba(255,255,255,0.14);
+      background: rgba(15, 30, 16, 0.55);
+      box-shadow: var(--shadow);
+    }
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.8rem, 5vw, 4.8rem);
+      line-height: 0.95;
+      letter-spacing: -0.05em;
+      margin-bottom: 1rem;
+    }
+    .hero-copy {
+      font-size: clamp(1rem, 1.1vw, 1.2rem);
+      line-height: 1.9;
+      color: rgba(255,255,255,0.9);
+      margin-bottom: 2rem;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1rem;
+    }
+    .btn,
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.65rem;
+      padding: 0.95rem 1.9rem;
+      border-radius: 999px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+      text-decoration: none;
+      border: 1px solid transparent;
+    }
+    .btn {
+      background: var(--gold);
+      color: var(--green-dark);
+      box-shadow: 0 18px 30px rgba(245,166,91,0.22);
+    }
+    .btn:hover {
+      transform: translateY(-2px);
+      background: #f8b673;
+    }
+    .btn-secondary {
+      background: rgba(255,255,255,0.14);
+      color: #fff;
+      border-color: rgba(255,255,255,0.24);
+    }
+    .btn-secondary:hover {
+      transform: translateY(-2px);
+      background: rgba(255,255,255,0.22);
+    }
+    .section-deck {
+      display: grid;
+      gap: 1.5rem;
+      margin-top: 3rem;
+    }
+    .deck-card {
+      background: rgba(255,255,255,0.95);
+      border-radius: 2rem;
+      padding: 1.8rem;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(74, 122, 59, 0.12);
+    }
+    .deck-card h3 {
+      margin-top: 1rem;
+      margin-bottom: 0.75rem;
+      font-size: 1.35rem;
+    }
+    .deck-card p {
+      color: #57604d;
+      line-height: 1.75;
+    }
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1.5rem;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.75rem;
+    }
+    .project-card {
+      background: #ffffff;
+      border-radius: 2rem;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .project-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 32px 60px rgba(15,20,8,0.12);
+    }
+    .project-image {
+      min-height: 220px;
+      background-size: cover;
+      background-position: center;
+    }
+    .project-body {
+      padding: 1.75rem;
+    }
+    .project-body h3 {
+      margin-bottom: 0.75rem;
+      font-size: 1.5rem;
+    }
+    .project-body p {
+      margin-bottom: 1.2rem;
+      color: #5b6052;
+      line-height: 1.8;
+    }
+    .project-link {
+      color: var(--green);
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .section-highlight {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      margin-top: 2.5rem;
+    }
+    .highlight-card {
+      background: rgba(255,255,255,0.9);
+      border-radius: 1.75rem;
+      padding: 1.8rem;
+      border: 1px solid rgba(74,122,59,0.12);
+      box-shadow: 0 20px 40px rgba(39, 49, 29, 0.06);
+    }
+    .highlight-card h4 {
+      margin-bottom: 1rem;
+      font-size: 1.25rem;
+    }
+    .highlight-card ul {
+      list-style: disc inside;
+      line-height: 1.8;
+      color: #5b6052;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      padding: 0.55rem 1rem;
+      border-radius: 999px;
+      background: rgba(74,122,59,0.15);
+      color: var(--green-dark);
+      font-weight: 600;
+      margin-bottom: 1rem;
+      letter-spacing: 0.01em;
+    }
+    .detail-section {
+      background: rgba(255,255,255,0.9);
+      border-radius: 2.2rem;
+      padding: 2rem;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(74,122,59,0.12);
+    }
+    .detail-grid {
+      display: grid;
+      gap: 1.75rem;
+      margin-top: 1.75rem;
+    }
+    .detail-grid .detail-card {
+      background: rgba(246,247,241,0.95);
+      border-radius: 1.7rem;
+      padding: 1.6rem;
+      border: 1px solid rgba(74,122,59,0.08);
+    }
+    .detail-card h3 {
+      margin-bottom: 1rem;
+      font-size: 1.25rem;
+    }
+    .detail-card ul {
+      list-style: none;
+      padding-left: 0;
+      color: #4d5845;
+      line-height: 1.8;
+    }
+    .detail-card li {
+      margin-bottom: 0.75rem;
+    }
+    .detail-card li::before {
+      content: '•';
+      color: var(--gold);
+      display: inline-block;
+      width: 1rem;
+      margin-right: 0.5rem;
+    }
+    .section-divider {
+      height: 1px;
+      width: 120px;
+      background: linear-gradient(90deg, rgba(245,166,91,0.9), rgba(74,122,59,0.9));
+      border-radius: 999px;
+      margin: 1.25rem auto 0;
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.5rem;
+      margin-top: 2.5rem;
+    }
+    .stat-card {
+      background: #ffffff;
+      border-radius: 1.75rem;
+      padding: 1.6rem 1.8rem;
+      box-shadow: var(--shadow);
+      text-align: center;
+    }
+    .stat-card strong {
+      display: block;
+      font-size: 2rem;
+      margin-bottom: 0.7rem;
+      color: var(--green);
+    }
+    .stat-card p {
+      color: #5b6052;
+      line-height: 1.75;
+    }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.9fr;
+      gap: 2rem;
+      align-items: start;
+    }
+    .contact-card {
+      background: rgba(255,255,255,0.94);
+      border-radius: 2rem;
+      padding: 2rem;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(74,122,59,0.12);
+    }
+    .contact-card h3 {
+      margin-bottom: 1rem;
+    }
+    .contact-item {
+      display: flex;
+      gap: 0.9rem;
+      align-items: flex-start;
+      margin-bottom: 1rem;
+      color: #4e5b47;
+    }
+    .contact-item i {
+      min-width: 1.5rem;
+      color: var(--gold);
+      margin-top: 0.2rem;
+    }
+    .contact-details {
+      display: grid;
+      gap: 1rem;
+      margin-top: 0.5rem;
+    }
+    .footer {
+      padding: 3rem 0 1.5rem;
+      background: #132011;
+      color: #d8cdbd;
+    }
+    .footer-top {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 2rem;
+    }
+    .footer h4 {
+      font-size: 1.1rem;
+      margin-bottom: 1rem;
+      color: #fff;
+    }
+    .footer p,
+    .footer small {
+      color: #c6b89a;
+      line-height: 1.8;
+    }
+    .social-links {
+      display: flex;
+      gap: 1rem;
+      font-size: 1.5rem;
+      color: #d8cdbd;
+    }
+    .social-links a:hover {
+      color: var(--gold);
+    }
+    .footer-note {
+      text-align: center;
+      margin-top: 2rem;
+      color: #8f866f;
+      font-size: 0.9rem;
+    }
+    .fade-up {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .fade-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 999;
+      padding: 1rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      backdrop-filter: blur(18px);
+      background: rgba(17, 27, 15, 0.78);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      color: #fff;
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+    .brand i {
+      color: var(--gold);
+      font-size: 1.2rem;
+    }
+    .nav-links {
+      display: flex;
+      gap: 1.4rem;
+      align-items: center;
+      flex-wrap: wrap;
+      font-size: 0.95rem;
+      color: #f2efe8;
+    }
+    .nav-links a {
+      color: inherit;
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+    .nav-links a:hover {
+      color: var(--gold);
+    }
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: none;
+      color: #fff;
+      font-size: 1.4rem;
+      cursor: pointer;
+    }
+    .wave-divider {
+      width: 100%;
+      margin-top: 4rem;
+    }
+    .section-title span {
+      color: var(--gold);
+    }
+    .section-note {
+      color: #5c6652;
+    }
+    @media (max-width: 992px) {
+      .grid-4,
+      .stats-grid,
+      .footer-top {
+        grid-template-columns: 1fr 1fr;
+      }
+      .section-deck,
+      .detail-grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero {
+        padding: 3rem 0;
+      }
+      .hero-content {
+        padding: 1.8rem;
+      }
+    }
+    @media (max-width: 720px) {
+      .navbar {
+        padding: 0.85rem 1rem;
+      }
+      .nav-links {
+        display: none;
+      }
+      .menu-toggle {
+        display: inline-flex;
+      }
+      .hero-title {
+        font-size: 2.6rem;
+      }
+      .project-card,
+      .deck-card,
+      .detail-section,
+      .contact-card {
+        border-radius: 1.6rem;
+      }
+    }
+    @media (max-width: 640px) {
+      .section {
+        padding: 3rem 0;
+      }
+      .hero {
+        min-height: 82vh;
+      }
+      .hero-actions {
+        flex-direction: column;
+      }
+      .project-card {
+        transform: none;
+      }
+      .grid-4,
+      .stats-grid,
+      .footer-top {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar fade-up">
+    <div class="brand"><i class="fas fa-tree"></i> Sierra Norte Viva</div>
+    <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú"><i class="fas fa-bars"></i></button>
+    <nav class="nav-links" id="navMenu">
+      <a href="#inicio">Inicio</a>
+      <a href="#vision">Visión</a>
+      <a href="#proyectos">Proyectos</a>
+      <a href="#impacto">Impacto</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+  </header>
+
+  <section id="inicio" class="hero fade-up">
+    <div class="hero-content">
+      <span class="small-caption"><i class="fas fa-leaf"></i> Turismo forestal comunitario</span>
+      <h1 class="hero-title">Impulsamos el desarrollo local con turismo, bosque y oficio.</h1>
+      <p class="hero-copy">Sierra Norte de Puebla reúne cuatro ejidos con propuestas de turismo regenerativo, marca colectiva, cabañas eco y negocios forestales. Diseñamos experiencias que valoran la naturaleza, la cultura y el trabajo comunitario.</p>
+      <div class="hero-actions">
+        <a class="btn" href="#proyectos">Ver proyectos</a>
+        <a class="btn-secondary" href="#contacto">Conectar alianza</a>
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <section id="vision" class="section section-alt fade-up">
+      <div class="container text-center">
+        <p class="small-caption">Nuestra propuesta</p>
+        <h2 class="section-title">Vistas principales para un turismo forestal renovado</h2>
+        <div class="section-note section-subtitle">Cada vista representa un eje de trabajo claro: restauración de bosque, fortalecimiento comunitario, economía local y experiencias memorables para visitantes.</div>
+        <div class="section-deck">
+          <article class="deck-card">
+            <h3><i class="fas fa-seedling" style="color: var(--gold);"></i> Conservación Forestal</h3>
+            <p>Promovemos prácticas agroforestales, senderos interpretativos y manejo responsable del agua para recuperar los ecosistemas de la Sierra Norte.</p>
+          </article>
+          <article class="deck-card">
+            <h3><i class="fas fa-hands-helping" style="color: var(--gold);"></i> Comunidad y Empleo</h3>
+            <p>Impulsamos la participación de mujeres, jóvenes y personas de la comunidad para crear proyectos productivos con impacto social y cultural.</p>
+          </article>
+          <article class="deck-card">
+            <h3><i class="fas fa-mountain" style="color: var(--gold);"></i> Experiencias reales</h3>
+            <p>Cabañas ecológicas, rutas de café y vino, artesanías y talleres vivenciales que conectan al visitante con el bosque y las raíces locales.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="proyectos" class="section fade-up">
+      <div class="container text-center">
+        <p class="small-caption">Ejidos en el mapa</p>
+        <h2 class="section-title">Una ruta comunitaria por cuatro proyectos</h2>
+        <div class="section-divider"></div>
+        <div class="grid-4" style="margin-top: 3rem;">
+          <article class="project-card">
+            <div class="project-image" style="background-image:url('https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?w=800&h=600&fit=crop');"></div>
+            <div class="project-body">
+              <h3>🌿 Acolihuia</h3>
+              <p>Mujeres artesanas que transforman madera y diseño en valor colectivo y comercio digital.</p>
+              <a class="project-link" href="#acolihuia">Ver proyecto →</a>
+            </div>
+          </article>
+          <article class="project-card">
+            <div class="project-image" style="background-image:url('https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=800&h=600&fit=crop');"></div>
+            <div class="project-body">
+              <h3>🏕️ Ixtlahuaca</h3>
+              <p>Cabañas ecoturísticas con senderos, hospitalidad local y gestión comunitaria del turismo.</p>
+              <a class="project-link" href="#ixtlahuaca">Ver proyecto →</a>
+            </div>
+          </article>
+          <article class="project-card">
+            <div class="project-image" style="background-image:url('https://images.unsplash.com/photo-1442512595331-e89e73853f31?w=800&h=600&fit=crop');"></div>
+            <div class="project-body">
+              <h3>☕ Jicolapa</h3>
+              <p>Ruta del café, vinos de frutos del bosque y gastronomía comunitaria en la Sierra.</p>
+              <a class="project-link" href="#jicolapa">Ver proyecto →</a>
+            </div>
+          </article>
+          <article class="project-card">
+            <div class="project-image" style="background-image:url('https://images.unsplash.com/photo-1476610182048-b716b8518aae?w=800&h=600&fit=crop');"></div>
+            <div class="project-body">
+              <h3>🏺 El Terrero</h3>
+              <p>Marca colectiva, producción agroforestal y ruta del café y vino con artesanías en barro.</p>
+              <a class="project-link" href="#elterrero">Ver proyecto →</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt fade-up" id="acolihuia">
+      <div class="container">
+        <p class="small-caption">Contenido estratégico</p>
+        <h2 class="section-title">Acolihuia: artesanía, organización y comercio</h2>
+        <div class="section-note section-subtitle">Un proyecto que pone a las mujeres del ejido en el centro de la vocación forestal y la cadena de valor artesanal.</div>
+        <div class="detail-section">
+          <span class="badge"><i class="fas fa-hand-sparkles"></i> Ejido de Acolihuia</span>
+          <div class="section-divider"></div>
+          <div class="detail-grid" style="grid-template-columns: repeat(2, minmax(0,1fr));">
+            <div>
+              <h3>Objetivo general</h3>
+              <p>Fortalecer capacidades productivas, organizativas y comerciales del grupo de mujeres artesanas mediante procesos mejorados, capacitación técnica y herramientas digitales.</p>
+            </div>
+            <div>
+              <h3>Objetivos específicos</h3>
+              <ul>
+                <li>Mejorar eficiencia y calidad productiva.</li>
+                <li>Capacitar en maquinaria y herramientas.</li>
+                <li>Implementar sistema contable básico.</li>
+                <li>Desarrollar estrategia digital de ventas.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="detail-grid">
+            <article class="detail-card">
+              <h3><i class="fas fa-tasks" style="color: var(--gold);"></i> Actividades principales</h3>
+              <ul>
+                <li>Talleres en carpintería fina y diseño sustentable.</li>
+                <li>Formación en uso de maquinaria de precisión.</li>
+                <li>Sistema contable móvil y registro digital.</li>
+                <li>Tienda en línea, catálogo y redes sociales.</li>
+                <li>Ferias regionales de productos forestales.</li>
+              </ul>
+            </article>
+            <article class="detail-card">
+              <h3><i class="fas fa-chart-line" style="color: var(--gold);"></i> Metas claras</h3>
+              <ul>
+                <li>30 mujeres capacitas en los primeros 6 meses.</li>
+                <li>20% menos tiempo de producción en el trimestre 3.</li>
+                <li>100% del equipo usando contabilidad digital en 8 meses.</li>
+                <li>40% más ventas digitales en el primer año.</li>
+                <li>2 ferias regionales el primer año.</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section fade-up" id="ixtlahuaca">
+      <div class="container">
+        <p class="small-caption">Contenido estratégico</p>
+        <h2 class="section-title">Ixtlahuaca: cabañas ecológicas con alma comunitaria</h2>
+        <div class="section-note section-subtitle">Un proyecto de turismo de naturaleza que integra hospedaje, interpretación ambiental y participación local.</div>
+        <div class="detail-section">
+          <span class="badge" style="background: rgba(115,94,58,0.18); color: #3d3a2f;"><i class="fas fa-tree"></i> Ejido de Ixtlahuaca</span>
+          <div class="section-divider"></div>
+          <div class="detail-grid" style="grid-template-columns: repeat(2, minmax(0,1fr));">
+            <div>
+              <h3>Objetivo general</h3>
+              <p>Impulsar el desarrollo económico y sociocultural mediante la oferta ecoturística sustentable, la conservación del bosque y la gestión comunitaria del turismo.</p>
+            </div>
+            <div>
+              <h3>Objetivos estratégicos</h3>
+              <ul>
+                <li>Construir 5 cabañas eco con materiales locales.</li>
+                <li>Capacitar en hospitalidad y guianza natural.</li>
+                <li>Crear programa de senderos interpretativos.</li>
+                <li>Vincularse con operadores regionales.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="detail-grid">
+            <article class="detail-card">
+              <h3><i class="fas fa-hiking" style="color: var(--gold);"></i> Actividades clave</h3>
+              <ul>
+                <li>Diseño bioclimático y construcción de cabañas.</li>
+                <li>Talleres de guías comunitarios en flora y fauna.</li>
+                <li>Sistema de reservas online.</li>
+                <li>Experiencia cultural con fogones y relatos.</li>
+                <li>Alianzas con turismo de naturaleza.</li>
+              </ul>
+            </article>
+            <article class="detail-card">
+              <h3><i class="fas fa-chart-simple" style="color: var(--gold);"></i> Metas de avance</h3>
+              <ul>
+                <li>3 cabañas operativas en el primer año.</li>
+                <li>20 personas capacitadas en 6 meses.</li>
+                <li>55% de ocupación en temporada baja año 2.</li>
+                <li>80% insumos locales en operación ecoturística.</li>
+                <li>2 senderos señalizados en 12 meses.</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt fade-up" id="jicolapa">
+      <div class="container">
+        <p class="small-caption">Contenido estratégico</p>
+        <h2 class="section-title">Jicolapa: café, vino y senderos con identidad</h2>
+        <div class="section-note section-subtitle">Experiencias del bosque que combinan paisaje cafetalero, vinos artesanales y gastronomía local.</div>
+        <div class="detail-section">
+          <span class="badge" style="background: rgba(139,90,43,0.18); color: #493421;"><i class="fas fa-mug-hot"></i> Ejido de Jicolapa</span>
+          <div class="section-divider"></div>
+          <div class="detail-grid" style="grid-template-columns: repeat(2, minmax(0,1fr));">
+            <div>
+              <h3>Objetivo general</h3>
+              <p>Desarrollar un sendero interpretativo que integre café, vino y gastronomía local para fortalecer identidad cultural y economía comunitaria.</p>
+            </div>
+            <div>
+              <h3>Objetivos específicos</h3>
+              <ul>
+                <li>Acondicionar 3 km de sendero interpretativo.</li>
+                <li>Lanzar taller de vino artesanal con frutos del bosque.</li>
+                <li>Fortalecer producción y comercialización de café.</li>
+                <li>Cocinar menús maridados con sabores locales.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="detail-grid">
+            <article class="detail-card">
+              <h3><i class="fas fa-person-walking-arrow-right" style="color: var(--gold);"></i> Actividades principales</h3>
+              <ul>
+                <li>Señalización y miradores en el sendero.</li>
+                <li>Vinificación artesanal de frutos del bosque.</li>
+                <li>Bodega de café y ruta de la cereza.</li>
+                <li>Comedor comunitario y menú degustación.</li>
+                <li>Promoción de la Ruta del Café y Vino.</li>
+              </ul>
+            </article>
+            <article class="detail-card">
+              <h3><i class="fas fa-stopwatch" style="color: var(--gold);"></i> Metas medibles</h3>
+              <ul>
+                <li>Sendero de 3 km listo en 8 meses.</li>
+                <li>500 litros de vino artesanal primer año.</li>
+                <li>15 mujeres formadas en gastronomía local.</li>
+                <li>35% más ingreso familiar por café.</li>
+                <li>4 festivales "Sabores del Bosque" al año.</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section fade-up" id="elterrero">
+      <div class="container">
+        <p class="small-caption">Contenido estratégico</p>
+        <h2 class="section-title">El Terrero: marca colectiva y agroforestería</h2>
+        <div class="section-note section-subtitle">Una propuesta integral que combina invernaderos, marca colectiva y artesanías en barro para diversificar ingresos rurales.</div>
+        <div class="detail-section">
+          <span class="badge" style="background: rgba(155,106,66,0.15); color: #593d29;"><i class="fas fa-trademark"></i> Ejido El Terrero</span>
+          <div class="section-divider"></div>
+          <div class="detail-grid" style="grid-template-columns: repeat(2, minmax(0,1fr));">
+            <div>
+              <h3>Objetivo general</h3>
+              <p>Impulsar un modelo comunitario que integre turismo forestal, producción de jitomate en invernadero y artesanía en barro con manejo responsable del agua.</p>
+            </div>
+            <div>
+              <h3>Objetivos específicos</h3>
+              <ul>
+                <li>Registrar marca colectiva "El Terrero Origen".</li>
+                <li>Construir invernaderos con riego eficiente.</li>
+                <li>Fortalecer talleres de alfarería turística.</li>
+                <li>Diseñar ruta turística junto a Jicolapa.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="detail-grid">
+            <article class="detail-card">
+              <h3><i class="fas fa-hard-hat" style="color: var(--gold);"></i> Actividades principales</h3>
+              <ul>
+                <li>Gestión de marca colectiva ante IMPI.</li>
+                <li>Instalación de invernaderos hidropónicos.</li>
+                <li>Talleres de alfarería tradicional.</li>
+                <li>Señalización de ruta "Café, Vino & Barro".</li>
+                <li>Captación pluvial y ahorro de agua.</li>
+              </ul>
+            </article>
+            <article class="detail-card">
+              <h3><i class="fas fa-calendar-week" style="color: var(--gold);"></i> Metas de impacto</h3>
+              <ul>
+                <li>Marca colectiva registrada en 10 meses.</li>
+                <li>4 toneladas de jitomate en el primer ciclo.</li>
+                <li>25 artesanas capacitadas.</li>
+                <li>3 talleres incorporados a la ruta.</li>
+                <li>100% de conciencia hídrica comunitaria.</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="impacto" class="section section-alt fade-up">
+      <div class="container text-center">
+        <p class="small-caption">Impacto</p>
+        <h2 class="section-title">Resultados visibles para comunidad y bosque</h2>
+        <div class="section-subtitle">Una ruta con propósito que genera empleo, protege el entorno y construye identidad local.</div>
+        <div class="stats-grid">
+          <div class="stat-card">
+            <strong>30+</strong>
+            <p>mujeres capacitadas en producción y gestión comercial.</p>
+          </div>
+          <div class="stat-card">
+            <strong>3 km</strong>
+            <p>de senderos interpretativos con miradores y experiencias sensoriales.</p>
+          </div>
+          <div class="stat-card">
+            <strong>4</strong>
+            <p>ejidos conectados en una ruta de turismo sostenible y economía solidaria.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contacto" class="section fade-up">
+      <div class="container">
+        <div class="grid-2">
+          <article class="contact-card">
+            <p class="small-caption">Contacto estratégico</p>
+            <h2 class="section-title">Conecta con la alianza forestal</h2>
+            <p class="section-subtitle">Si eres visitante, colaborador o institución, aquí está el punto de partida para conocer y apoyar los proyectos de la Sierra Norte.</p>
+            <div class="contact-details">
+              <div class="contact-item"><i class="fas fa-envelope"></i><div><strong>Correo</strong><p>comunidad@sierranortepue.mx</p></div></div>
+              <div class="contact-item"><i class="fas fa-phone-alt"></i><div><strong>Teléfono</strong><p>+52 221 431 0876</p></div></div>
+              <div class="contact-item"><i class="fas fa-map-pin"></i><div><strong>Ubicación</strong><p>Sierra Norte de Puebla, México</p></div></div>
+            </div>
+          </article>
+          <article class="contact-card">
+            <p class="small-caption">Solicitud rápida</p>
+            <h3>Escribe tu mensaje</h3>
+            <form>
+              <label style="display:block;margin-bottom:0.65rem;font-weight:700;color:#3f4d38;">Nombre</label>
+              <input type="text" placeholder="Tu nombre" style="width:100%;padding:1rem;border-radius:1rem;border:1px solid rgba(74,122,59,0.16);margin-bottom:1rem;outline:none;">
+              <label style="display:block;margin-bottom:0.65rem;font-weight:700;color:#3f4d38;">Correo</label>
+              <input type="email" placeholder="correo@ejemplo.com" style="width:100%;padding:1rem;border-radius:1rem;border:1px solid rgba(74,122,59,0.16);margin-bottom:1rem;outline:none;">
+              <label style="display:block;margin-bottom:0.65rem;font-weight:700;color:#3f4d38;">Mensaje</label>
+              <textarea rows="5" placeholder="Quiero conocer más sobre..." style="width:100%;padding:1rem;border-radius:1rem;border:1px solid rgba(74,122,59,0.16);resize:none;outline:none;"></textarea>
+              <button type="submit" class="btn" style="margin-top:1rem;width:100%;">Enviar mensaje</button>
+            </form>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer fade-up">
+    <div class="container footer-top">
+      <div>
+        <h4>Sierra Norte Forestal</h4>
+        <p>Red de ecoturismo y empresas forestales comunitarias construyendo desarrollo desde el bosque.</p>
+      </div>
+      <div>
+        <h4>Enlace</h4>
+        <p>comunidad@sierranortepue.mx</p>
+        <p>+52 221 431 0876</p>
+      </div>
+      <div>
+        <h4>Redes</h4>
+        <div class="social-links">
+          <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="#" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+          <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-note">© 2025 Turismo Forestal Comunitario — Sierra Norte de Puebla. Gracias a las comunidades que impulsan el cambio.</div>
+  </footer>
+
+  <script>
+    const menuToggle = document.getElementById('menuToggle');
+    const navMenu = document.getElementById('navMenu');
+    menuToggle.addEventListener('click', () => {
+      navMenu.classList.toggle('open');
+      navMenu.style.display = navMenu.style.display === 'flex' ? 'none' : 'flex';
+    });
+    document.querySelectorAll('.nav-links a').forEach(link => link.addEventListener('click', () => {
+      if (window.innerWidth < 720) {
+        navMenu.style.display = 'none';
+      }
+    }));
+    const revealElements = document.querySelectorAll('.fade-up');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15, rootMargin: '0px 0px -80px 0px' });
+    revealElements.forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
